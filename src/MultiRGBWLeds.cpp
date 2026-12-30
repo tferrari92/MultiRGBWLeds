@@ -281,6 +281,8 @@ void MultiRGBWLeds::crossFadeCore(
     unsigned long startTime = millis();
     while (millis() - startTime < durationMs)
     {
+        yield(); // same as delay(): lets the sketch do short tasks while it waits
+
         float progress = (float)(millis() - startTime) / durationMs;
         // Sine easing: slow in, slow out.
         progress = (sin((progress - 0.5f) * PI) + 1.0f) / 2.0f;
